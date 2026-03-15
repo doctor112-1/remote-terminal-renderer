@@ -4,6 +4,14 @@ take a node-pty websocket stream and render it in terminal
 
 ## use
 
-edit `index.js` and change the url to the url of your server, and the user:password to the username and password
+create a .env file
 
-then run `npm i` to install dependencies and `node index.js` to run
+```
+URL="https://url"
+USERNAME="username"
+PASSWORD="password"
+```
+
+you only need username and password if there is a basic authentication prompt on the server
+
+run `npm i` to install dependencies and `node index.js` to run

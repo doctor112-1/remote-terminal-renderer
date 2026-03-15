@@ -1,19 +1,31 @@
 import { io } from "socket.io-client";
 import * as readline from 'node:readline';
+import 'dotenv/config'
+
+let socket;
+
+if (process.env.URL == undefined) {
+  console.log("specify url in .env")
+  process.exit()
+}
 
 readline.emitKeypressEvents(process.stdin);
 
-const socket = io("https://url", {
-  extraHeaders: {
-    Authorization: "Basic " + btoa("user:password")
-  }
-})
+if (process.env.USERNAME == undefined) {
+  socket = io(process.env.URL)
+} else {
+  socket = io(process.env.URL, {
+    extraHeaders: {
+      Authorization: "Basic " + btoa(process.env.USERNAME + ":" + process.env.PASSWORD)
+    }
+  })
+}
 
 process.stdin.setRawMode(true)
 
 socket.emit("tty", {
-  cols: process.cols,
-  rows: process.rows
+  cols: process.stdout.columns,
+  rows: process.stdout.rows
 })
 
 socket.on("data", (msg) => {
